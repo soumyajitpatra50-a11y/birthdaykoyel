@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday Koyel — 9 November</title>
+  <style>
+    :root{
+      --bg1:#0f172a;
+      --bg2:#3b185f;
+      --card:#ffffff10;
+      --accent1:#ff6b8a;
+      --accent2:#ffd36b;
+      --accent3:#7be0ff;
+      --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, #1b2340 0%, transparent 20%),
+                  radial-gradient(900px 500px at 90% 90%, #3b0f5a 0%, transparent 20%),
+                  linear-gradient(180deg,var(--bg1), #151030 60%, #0b1220);
+      color: #fff;
+      min-height:100vh;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+    }
+
+    /* Card */
+    .card{
+      width:100%;
+      max-width:920px;
+      border-radius:18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      box-shadow: 0 10px 40px rgba(2,6,23,0.6);
+      padding:34px;
+      position:relative;
+      overflow:visible;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:20px;
+      align-items:center;
+    }
+
+    /* Left content */
+    .left h1{
+      margin:0;
+      font-size:40px;
+      line-height:1.02;
+      letter-spacing:0.4px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 6px 30px rgba(0,0,0,0.6);
+    }
+    .left p{
+      margin:10px 0 16px 0;
+      color: #e9e6f6b8;
+      font-size:17px;
+    }
+    .meta{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+    .pill{
+      background:var(--glass);
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:600;
+      font-size:14px;
+      color:#fffb;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    /* Button */
+    .actions{margin-top:18px; display:flex; gap:12px; flex-wrap:wrap}
+    .btn{
+      padding:10px 16px;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      background:linear-gradient(90deg,#fff,#fff);
+      color:#3b185f;
+      box-shadow:0 6px 18px rgba(0,0,0,0.35);
+    }
+    .btn.secondary{
+      background:transparent;
+      color:#fff;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    /* Right: cake + balloons area */
+    .right{
+      position:relative;
+      min-height:260px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transform:translateZ(0);
+    }
+    .cake{
+      width:240px;
+      height:220px;
+      position:relative;
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+    }
+    /* simple layered cake */
+    .layer{width:200px; border-radius:18px; margin:6px 0; box-shadow:0 6px 18px rgba(0,0,0,0.45)}
+    .layer.top{height:44px; background:linear-gradient(180deg,#fff,#ffe7f0)}
+    .layer.mid{height:52px; background:linear-gradient(180deg,#ffdbe9,#ff9fc1)}
+    .layer.bot{height:68px; background:linear-gradient(180deg,#ff7fa2,#ff4c84)}
+    .candle{position:absolute; top:24px; width:8px; height:36px; background:linear-gradient(180deg,#ffe3a3,#ffb84d); border-radius:4px}
+    .flame{position:absolute; top:6px; left:50%; transform:translateX(-50%); width:18px; height:22px; border-radius:50% 50% 50% 50%; filter:drop-shadow(0 6px 10px rgba(255,140,100,0.25)); background: radial-gradient(circle at 30% 30%, #fff7c6 0%, #ffcf5b 30%, #ff7a4d 70%); animation: flicker 900ms infinite}
+    @keyframes flicker{
+      0%{transform:translateX(-50%) scale(1); opacity:1}
+      40%{transform:translateX(-50%) scale(1.06); opacity:0.95}
+      100%{transform:translateX(-50%) scale(1); opacity:1}
+    }
+
+    /* Balloons floating around */
+    .balloon{
+      position:absolute;
+      width:84px;
+      height:110px;
+      border-radius:55% 55% 50% 50%;
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+      opacity:0.98;
+      transform-origin:center bottom;
+      animation: floatUp linear infinite;
+      box-shadow:0 10px 22px rgba(0,0,0,0.35);
+    }
+    .balloon::after{content:''; position:absolute; bottom:-28px; width:2px; height:28px; background:rgba(255,255,255,0.08)}
+    .b1{background:linear-gradient(180deg,#ff8fb8,#ff5c93); left: -20px; top:40px; animation-duration:6s; animation-delay:0s}
+    .b2{background:linear-gradient(180deg,#ffd36b,#ff9a3d); left: 40px; top:-20px; animation-duration:7.8s; animation-delay:0.8s}
+    .b3{background:linear-gradient(180deg,#7be0ff,#2fb8ff); right:-10px; top:10px; animation-duration:8.6s; animation-delay:0.5s}
+    @keyframes floatUp{
+      0%{transform: translateY(0) rotate(-6deg)}
+      50%{transform: translateY(-18px) rotate(6deg)}
+      100%{transform: translateY(0) rotate(-6deg)}
+    }
+
+    /* Confetti canvas covers whole page */
+    canvas.confetti{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:5;
+    }
+
+    /* small responsive */
+    @media (max-width:880px){
+      .card{grid-template-columns:1fr; padding:20px}
+      .right{margin-top:12px}
+      .cake{transform:scale(0.88)}
+    }
+    @media (max-width:420px){
+      .left h1{font-size:26px}
+      .cake{transform:scale(0.78)}
+      .balloon{display:none}
+    }
+  </style>
+</head>
+<body>
+  <canvas class="confetti" id="confetti"></canvas>
+
+  <div class="card" role="main" aria-labelledby="title">
+    <div class="left">
+      <h1 id="title">Happy Birthday, Koyel! 🎉</h1>
+      <p>9 November ko special wishes — aapko bahut saari khushiyan milein, success aur pyar se bhara saal ho. 💖</p>
+
+      <div class="meta">
+        <div class="pill">🎂 9 November</div>
+        <div class="pill">🎁 Surprise • Love • Laughs</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="sendWish">Send Virtual Wish</button>
+        <button class="btn secondary" id="toggleMusic">Play Music</button>
+        <button class="btn secondary" id="printCard">Print / Save</button>
+      </div>
+
+      <p style="margin-top:14px; color:#dcd8f0a8; font-size:14px;">
+        Tip: \"Send Virtual Wish\" pe click karke aap message copy kar sakte hain — isse aap WhatsApp/Instagram pe bhej sakte hain.
+      </p>
+    </div>
+
+    <div class="right" aria-hidden="true">
+      <div class="balloon b1" style="transform: rotate(-6deg)"></div>
+      <div class="balloon b2" style="transform: rotate(4deg)"></div>
+      <div class="balloon b3" style="transform: rotate(-2deg)"></div>
+
+      <div class="cake" title="Birthday Cake">
+        <div class="layer bot"></div>
+        <div class="layer mid"></div>
+        <div class="layer top"></div>
+        <div class="candle" style="left:50%; transform:translateX(-50%)">
+          <div class="flame"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional audio: Uncomment and set src to a short mp3 you have.
+       Note: Autoplay may be blocked by browser; use Play Music button. -->
+  <!-- <audio id="bgMusic" src="happy-birthday-short.mp3" loop preload="auto"></audio> -->
+
+  <script>
+    // ---------- Confetti (lightweight) ----------
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = innerWidth;
+    let H = canvas.height = innerHeight;
+    window.addEventListener('resize', ()=>{ W = canvas.width = innerWidth; H = canvas.height = innerHeight; });
+
+    function rand(min,max){ return Math.random()*(max-min)+min; }
+
+    class Confetti {
+      constructor(){
+        this.x = rand(0,W);
+        this.y = rand(-H,0);
+        this.w = rand(6,14);
+        this.h = this.w * rand(0.6,1.1);
+        this.vx = rand(-1.6,1.6);
+        this.vy = rand(1.2,4);
+        this.color = ['#ff5c93','#ffd36b','#7be0ff','#9bffb6','#cda4ff'][Math.floor(rand(0,5))];
+        this.tilt = rand(-0.4,0.4);
+        this.angle = rand(0, Math.PI*2);
+      }
+      update(){
+        this.x += this.vx;
+        this.y += this.vy;
+        this.angle += 0.06;
+        this.tilt = Math.sin(this.angle) * 0.5;
+        if(this.y > H + 20){ this.y = rand(-60, -10); this.x = rand(0,W); }
+      }
+      draw(){
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.tilt);
+        ctx.fillStyle = this.color;
+        ctx.fillRect(-this.w/2, -this.h/2, this.w, this.h);
+        ctx.restore();
+      }
+    }
+
+    let confs = Array.from({length:140}, ()=>new Confetti());
+    function animate(){
+      ctx.clearRect(0,0,W,H);
+      confs.forEach(c=>{ c.update(); c.draw(); });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // ---------- Buttons & Interactions ----------
+    const sendWishBtn = document.getElementById('sendWish');
+    sendWishBtn.addEventListener('click', ()=>{
+      const message = `Happy Birthday Koyel! 🎉\n\nWishing you a beautiful day filled with love, laughter and everything you dream of. 💖\n\n— Aapka dost\n(9 November)`;
+      navigator.clipboard?.writeText(message).then(()=> {
+        alert('Wish copied to clipboard — ab aap WhatsApp / DM mein paste kar sakte hain! ✨');
+      }, ()=> {
+        // fallback
+        prompt('Copy this message (Ctrl+C):', message);
+      });
+    });
+
+    // Music toggle (user can add an mp3 by editing HTML)
+    const musicBtn = document.getElementById('toggleMusic');
+    const audio = document.getElementById('bgMusic'); // may be null if not provided
+    let musicPlaying = false;
+    musicBtn.addEventListener('click', ()=>{
+      if(!audio){ alert('Audio file nahi mili. Agar chahte hain toh \"bgMusic\" audio tag mein src add karke dobara try karein.'); return; }
+      if(musicPlaying){ audio.pause(); musicBtn.textContent = 'Play Music'; }
+      else{ audio.play().catch(()=> alert('Browser autoplay blocked — please allow playback.')); musicBtn.textContent = 'Pause Music'; }
+      musicPlaying = !musicPlaying;
+    });
+
+    // Print / Save (opens print dialog; user can Save as PDF)
+    document.getElementById('printCard').addEventListener('click', ()=> window.print());
+
+    // Small accessibility: press 'k' to trigger wish
+    window.addEventListener('keydown', (e)=>{ if(e.key.toLowerCase() === 'k'){ sendWishBtn.click(); } });
+
+    // Small celebratory confetti burst after 1.8s
+    setTimeout(()=> {
+      burst(45);
+    }, 1800);
+
+    function burst(n){
+      for(let i=0;i<n;i++){
+        const c = new Confetti();
+        c.x = innerWidth/2 + rand(-120,120);
+        c.y = innerHeight/2 + rand(-60,60);
+        c.vx = rand(-6,6);
+        c.vy = rand(-1,6);
+        confs.push(c);
+      }
+      // remove extra confetti after a while
+      setTimeout(()=> { confs = confs.slice(0,160); }, 4000);
+    }
+
+    // Accessibility: announce message for screen readers when loaded
+    const live = document.createElement('div');
+    live.setAttribute('aria-live','polite');
+    live.style.position='absolute'; live.style.left='-9999px';
+    live.textContent = 'Happy Birthday Koyel. Personalized wishes ready.';
+    document.body.appendChild(live);
+  </script>
+</body>
+</html>
